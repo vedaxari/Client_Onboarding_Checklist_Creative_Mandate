@@ -1,0 +1,250 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+.form-wrap{max-width:680px;margin:0 auto;padding:1.5rem 0 3rem}
+.agency-header{display:flex;align-items:center;gap:12px;margin-bottom:2rem;padding-bottom:1.25rem;border-bottom:0.5px solid var(--color-border-tertiary)}
+.agency-logo{width:40px;height:40px;border-radius:var(--border-radius-md);background:#1a1a1a;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;color:#fff;letter-spacing:1px}
+.agency-name{font-size:15px;font-weight:500;color:var(--color-text-primary)}
+.agency-sub{font-size:12px;color:var(--color-text-secondary);margin-top:2px}
+.form-title{font-size:22px;font-weight:500;color:var(--color-text-primary);margin-bottom:6px}
+.form-desc{font-size:14px;color:var(--color-text-secondary);margin-bottom:2rem;line-height:1.6}
+.section{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem 1.5rem;margin-bottom:1rem}
+.section-label{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:1px;color:var(--color-text-tertiary);margin-bottom:1rem}
+.field{margin-bottom:1.25rem}
+.field:last-child{margin-bottom:0}
+.field label{display:block;font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:6px}
+.field label .req{color:#D85A30;margin-left:2px}
+.field input,.field select,.field textarea{width:100%;font-size:14px;color:var(--color-text-primary);background:var(--color-background-secondary);border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:8px 12px;outline:none;font-family:var(--font-sans);transition:border-color 0.15s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--color-border-primary);box-shadow:0 0 0 2px rgba(0,0,0,0.06)}
+.field textarea{resize:vertical;min-height:80px;line-height:1.6}
+.field select{cursor:pointer}
+.field .hint{font-size:12px;color:var(--color-text-tertiary);margin-top:4px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.checkbox-group,.radio-group{display:flex;flex-direction:column;gap:8px}
+.checkbox-group label,.radio-group label{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:400;color:var(--color-text-primary);cursor:pointer}
+.checkbox-group input,.radio-group input{width:16px;height:16px;cursor:pointer;accent-color:#1a1a1a}
+.budget-chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:6px 14px;border:0.5px solid var(--color-border-secondary);border-radius:20px;font-size:13px;color:var(--color-text-secondary);cursor:pointer;transition:all 0.15s;background:var(--color-background-secondary)}
+.chip:hover{border-color:var(--color-border-primary);color:var(--color-text-primary)}
+.chip.active{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
+.submit-btn{width:100%;padding:12px;background:#1a1a1a;color:#fff;border:none;border-radius:var(--border-radius-md);font-size:15px;font-weight:500;cursor:pointer;font-family:var(--font-sans);margin-top:0.5rem;letter-spacing:0.2px;transition:opacity 0.15s}
+.submit-btn:hover{opacity:0.85}
+.success{display:none;text-align:center;padding:3rem 1.5rem}
+.success-icon{width:48px;height:48px;background:#EAF3DE;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-size:20px}
+.success h2{font-size:18px;font-weight:500;color:var(--color-text-primary);margin-bottom:8px}
+.success p{font-size:14px;color:var(--color-text-secondary);line-height:1.6}
+.progress-bar{height:3px;background:var(--color-border-tertiary);border-radius:2px;margin-bottom:2rem;overflow:hidden}
+.progress-fill{height:100%;background:#1a1a1a;border-radius:2px;width:0%;transition:width 0.3s}
+</style>
+
+<div class="form-wrap">
+  <div class="agency-header">
+    <div class="agency-logo">CR</div>
+    <div>
+      <div class="agency-name">Creative Agency</div>
+      <div class="agency-sub">Client requirement form</div>
+    </div>
+  </div>
+
+  <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+
+  <div id="formView">
+    <h1 class="form-title">Tell us about your project</h1>
+    <p class="form-desc">Help us understand your brand and what you need. This takes about 5 minutes and ensures we come prepared for our first call.</p>
+
+    <div class="section">
+      <div class="section-label">01 — About you</div>
+      <div class="field-row">
+        <div class="field">
+          <label>Your name <span class="req">*</span></label>
+          <input type="text" id="name" placeholder="Full name" oninput="updateProgress()">
+        </div>
+        <div class="field">
+          <label>Company / brand name <span class="req">*</span></label>
+          <input type="text" id="company" placeholder="What's the brand called?" oninput="updateProgress()">
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Email <span class="req">*</span></label>
+          <input type="email" id="email" placeholder="you@company.com" oninput="updateProgress()">
+        </div>
+        <div class="field">
+          <label>Phone / WhatsApp</label>
+          <input type="text" id="phone" placeholder="+91 98XXX XXXXX">
+        </div>
+      </div>
+      <div class="field">
+        <label>Your role / designation</label>
+        <input type="text" id="role" placeholder="Founder, CMO, Product Head...">
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label">02 — Your product</div>
+      <div class="field">
+        <label>What is your product? <span class="req">*</span></label>
+        <textarea id="product" placeholder="Describe your product in a few lines — what it does, who it's for, what makes it different." oninput="updateProgress()"></textarea>
+      </div>
+      <div class="field">
+        <label>Product category <span class="req">*</span></label>
+        <select id="category" onchange="updateProgress()">
+          <option value="">Select a category</option>
+          <option>Fashion & Apparel</option>
+          <option>Lifestyle & Accessories</option>
+          <option>Beauty & Skincare</option>
+          <option>Food & Beverage</option>
+          <option>Health & Wellness</option>
+          <option>Consumer Electronics / Tech</option>
+          <option>Home & Decor</option>
+          <option>Sports & Fitness</option>
+          <option>Kids / Baby</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>What stage is your product at?</label>
+        <div class="radio-group">
+          <label><input type="radio" name="stage" value="idea"> Idea / concept stage</label>
+          <label><input type="radio" name="stage" value="proto"> Prototype / sample ready</label>
+          <label><input type="radio" name="stage" value="mfg"> In manufacturing</label>
+          <label><input type="radio" name="stage" value="launch"> Ready to launch</label>
+          <label><input type="radio" name="stage" value="live"> Already in market</label>
+        </div>
+      </div>
+      <div class="field">
+        <label>Who is your target audience?</label>
+        <textarea id="audience" placeholder="Age group, lifestyle, location, income bracket, psychographics..."></textarea>
+      </div>
+      <div class="field">
+        <label>Who are your top 3 competitors?</label>
+        <input type="text" id="competitors" placeholder="Brand A, Brand B, Brand C">
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label">03 — Brand & design</div>
+      <div class="field">
+        <label>What services do you need? <span class="req">*</span></label>
+        <div class="checkbox-group">
+          <label><input type="checkbox" value="naming" onchange="updateProgress()"> Brand name coining</label>
+          <label><input type="checkbox" value="logo"> Logo design</label>
+          <label><input type="checkbox" value="identity"> Full brand identity (colors, fonts, guidelines)</label>
+          <label><input type="checkbox" value="packaging"> Packaging design</label>
+          <label><input type="checkbox" value="strategy"> Brand strategy & positioning</label>
+          <label><input type="checkbox" value="tagline"> Tagline / copywriting</label>
+          <label><input type="checkbox" value="social"> Social media assets</label>
+        </div>
+      </div>
+      <div class="field">
+        <label>What's the brand personality you're going for?</label>
+        <div class="checkbox-group">
+          <label><input type="checkbox"> Minimal & modern</label>
+          <label><input type="checkbox"> Bold & edgy</label>
+          <label><input type="checkbox"> Luxury & premium</label>
+          <label><input type="checkbox"> Playful & youthful</label>
+          <label><input type="checkbox"> Natural & organic</label>
+          <label><input type="checkbox"> Tech-forward</label>
+          <label><input type="checkbox"> Warm & friendly</label>
+        </div>
+      </div>
+      <div class="field">
+        <label>Are there any brands / logos / packaging you admire?</label>
+        <textarea id="inspiration" placeholder="Share names, links, or describe what you like about them — even outside your category is fine."></textarea>
+      </div>
+      <div class="field">
+        <label>Any colours or fonts you already have in mind?</label>
+        <input type="text" id="colors" placeholder="e.g. earthy tones, dark navy, clean white...">
+      </div>
+      <div class="field">
+        <label>Do you have an existing logo or brand elements?</label>
+        <div class="radio-group">
+          <label><input type="radio" name="existing" value="no"> No, starting from scratch</label>
+          <label><input type="radio" name="existing" value="partial"> Yes, but needs rework</label>
+          <label><input type="radio" name="existing" value="yes"> Yes, keep existing — only need packaging</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label">04 — Timeline & budget</div>
+      <div class="field">
+        <label>What is your target launch date?</label>
+        <input type="date" id="launch">
+      </div>
+      <div class="field">
+        <label>What's your budget range?</label>
+        <div class="budget-chips" id="budgetChips">
+          <div class="chip" onclick="selectChip(this)">Under ₹1L</div>
+          <div class="chip" onclick="selectChip(this)">₹1L – ₹2L</div>
+          <div class="chip" onclick="selectChip(this)">₹2L – ₹4L</div>
+          <div class="chip" onclick="selectChip(this)">₹4L – ₹7L</div>
+          <div class="chip" onclick="selectChip(this)">₹7L+</div>
+          <div class="chip" onclick="selectChip(this)">Not sure yet</div>
+        </div>
+      </div>
+      <div class="field">
+        <label>How did you hear about us?</label>
+        <select id="source">
+          <option value="">Select</option>
+          <option>Referral / word of mouth</option>
+          <option>Instagram / social media</option>
+          <option>LinkedIn</option>
+          <option>Google search</option>
+          <option>Previous client</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Anything else you'd like us to know?</label>
+        <textarea id="extra" placeholder="Any specific requirements, concerns, or context that would help us understand your brief better."></textarea>
+      </div>
+    </div>
+
+    <button class="submit-btn" onclick="submitForm()">Submit brief</button>
+  </div>
+
+  <div class="success" id="successView">
+    <div class="success-icon">✓</div>
+    <h2>Brief received!</h2>
+    <p>Thank you. We'll review your requirements and reach out within <strong>1–2 business days</strong> to schedule a discovery call.</p>
+  </div>
+</div>
+
+<script>
+function selectChip(el){
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function updateProgress(){
+  const required=[
+    document.getElementById('name').value.trim(),
+    document.getElementById('company').value.trim(),
+    document.getElementById('email').value.trim(),
+    document.getElementById('product').value.trim(),
+    document.getElementById('category').value,
+  ];
+  const checkboxes=document.querySelectorAll('.checkbox-group input[type=checkbox]:checked');
+  const filled=required.filter(v=>v).length;
+  const total=5;
+  const pct=Math.round(((filled+(checkboxes.length>0?1:0))/(total+1))*100);
+  document.getElementById('progress').style.width=pct+'%';
+}
+
+function submitForm(){
+  const name=document.getElementById('name').value.trim();
+  const company=document.getElementById('company').value.trim();
+  const email=document.getElementById('email').value.trim();
+  const product=document.getElementById('product').value.trim();
+  const category=document.getElementById('category').value;
+  if(!name||!company||!email||!product||!category){
+    alert('Please fill in all required fields before submitting.');
+    return;
+  }
+  document.getElementById('formView').style.display='none';
+  document.getElementById('successView').style.display='block';
+  document.getElementById('progress').style.width='100%';
+}
+</script>
